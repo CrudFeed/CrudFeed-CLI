@@ -29,7 +29,7 @@ public class ModRestorePostCommand implements Command {
     @Override
     public void execute(String argument) {
         if (argument.isEmpty()) {
-            println("Usage - post-restore [id] ");
+            println("Usage - post-restore [id]");
             return;
         }
 

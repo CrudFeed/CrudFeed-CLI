@@ -29,17 +29,17 @@ public class ModBanCommand implements Command {
     @Override
     public void execute(String argument) {
         if (argument.isEmpty()) {
-            println("Usage - ban [id] ");
+            println("Usage - ban [id]");
             return;
         }
 
         modHandler.modAction(
                 Session.getINSTANCE().getCurrentUser().getId(),
                 Long.parseLong(argument),
-                "modDeleteAccount",
+                "modBanAccount",
                 "user",
-                "delete this account",
-                "Delete cancelled."
+                "ban this account",
+                "Ban cancelled."
         );
     }
 }

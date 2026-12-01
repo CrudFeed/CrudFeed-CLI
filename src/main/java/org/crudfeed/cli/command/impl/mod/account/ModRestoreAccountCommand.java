@@ -29,7 +29,7 @@ public class ModRestoreAccountCommand implements Command {
     @Override
     public void execute(String argument) {
         if (argument.isEmpty()) {
-            println("Usage - account-restore [id] ");
+            println("Usage - account-restore [id]");
             return;
         }
 

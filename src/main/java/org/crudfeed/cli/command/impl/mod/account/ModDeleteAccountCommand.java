@@ -29,7 +29,7 @@ public class ModDeleteAccountCommand implements Command {
     @Override
     public void execute(String argument) {
         if (argument.isEmpty()) {
-            println("Usage - account-delete [id] ");
+            println("Usage - account-delete [id]");
             return;
         }
 

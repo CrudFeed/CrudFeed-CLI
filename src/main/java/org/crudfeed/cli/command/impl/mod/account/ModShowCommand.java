@@ -31,7 +31,7 @@ public class ModShowCommand implements Command {
     @Override
     public void execute(String argument) {
         if (argument.isEmpty()) {
-            println("Usage - show [id] ");
+            println("Usage - show [id]");
             return;
         }
 

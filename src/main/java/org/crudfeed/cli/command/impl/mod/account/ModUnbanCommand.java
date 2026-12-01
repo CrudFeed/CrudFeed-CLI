@@ -29,7 +29,7 @@ public class ModUnbanCommand implements Command {
     @Override
     public void execute(String argument) {
         if (argument.isEmpty()) {
-            println("Usage - unban [id] ");
+            println("Usage - unban [id]");
             return;
         }
 

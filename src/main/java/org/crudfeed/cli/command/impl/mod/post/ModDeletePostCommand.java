@@ -29,7 +29,7 @@ public class ModDeletePostCommand implements Command {
     @Override
     public void execute(String argument) {
         if (argument.isEmpty()) {
-            println("Usage - post-delete [id] ");
+            println("Usage - post-delete [id]");
             return;
         }
 

@@ -13,7 +13,7 @@ public class ModDemoteCommand implements Command {
 
     @Override
     public String getName() {
-        return "promote";
+        return "demote";
     }
 
     @Override
@@ -29,7 +29,7 @@ public class ModDemoteCommand implements Command {
     @Override
     public void execute(String argument) {
         if (argument.isEmpty()) {
-            println("Usage - promote [id]");
+            println("Usage - demote [id]");
             return;
         }
 
