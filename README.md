@@ -12,7 +12,7 @@
 <br>
 
 <p align="center">
-  <a href="https://github.com/CrudFeed/CrudFeed-CORE"><img src="https://img.shields.io/badge/Dependency-CrudFeed_Core-brightgreen?style=for-the-badge&logo=git&logoColor=white" alt="Core Version"></a>
+  <a href="https://github.com/CrudFeed/CrudFeed-PROTOCOL"><img src="https://img.shields.io/badge/Dependency-CrudFeed_Protocol-brightgreen?style=for-the-badge&logo=git&logoColor=white" alt="Logic Version">
   <img src="https://img.shields.io/badge/Version-3.0-blue?style=for-the-badge&logo=git&logoColor=white" alt="CLI Version">
 </p>
 
@@ -24,11 +24,6 @@
   <img src="https://img.shields.io/badge/IntelliJ_IDEA-000000?style=flat-square&logo=intellijidea&logoColor=white" alt="IntelliJ IDEA">
   <img src="https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black" alt="Linux">
 </p>
-
-<p align="center">
-  <sub>💻 Terminal-based, no UI bloat. Just you and the content.</sub>
-</p>
-
 
 ---
 
@@ -76,29 +71,33 @@
 Command-driven interface with communication to the server:
 
 ```
-                    CLI Client (3.0)
+                      CLI Client
                           │
        ┌──────────────────┼──────────────────┐
        ▼                  ▼                  ▼
   CommandRouter     CommandHandlers     Formatters / DTOs
-   (input/help)     (acc/post/msg/mod)   (cards / output)
+    (input)        (ac/post/msg/mod)    (cards / output)
        │                  │                  │
        └──────────────────┼──────────────────┘
                           │
                           ▼
-               CrudFeed Server (Spring Boot)
-           (Security / Auth / Roles / Controllers)
+             CrudFeed Server (Spring Boot)
+            (Security / Auth / Controllers)
                           │
                           ▼
-                    CrudFeed Core
-            (Services / Repositories / Records)
+                    CrudFeed Logic
+                  (Services / Utils)
+                          │
+                          ▼
+                    CrudFeed Data
+             (Repositories / Entities)
                           │
                           ▼
                       PostgreSQL
 
 ```
 
-User input → CLI Handler → ResponseClient → Spring Server → Core services → Core repositories → Database
+User input → CLI Handler → ResponseClient → Spring Server → Logic services → Data repositories → Database
 
 ---
 
@@ -107,8 +106,8 @@ User input → CLI Handler → ResponseClient → Spring Server → Core service
 ### Prerequisites
 
 - Java 26+
-- Maven 4.0+
-- CrudFeed <a href="https://github.com/CrudFeed/CrudFeed-CORE">Core</a> library
+- Maven 3.9+
+- CrudFeed <a href="https://github.com/CrudFeed/CrudFeed-PROTOCOL">Protocol</a> library
 
 ### Build
 
@@ -173,15 +172,14 @@ org.crudfeed.cli/
 
 - **Command Pattern** — Every action is a standalone command
 - **Handlers** — Group commands by domain (`Account`, `Post`, `Message`, `Mod`), cut boilerplate
-- **Formatters & DTOs** — Consistent output and typed contracts from `Core`
 - **Transport & State** — `ResponseClient` and active server/session state kept separate from UI
 - **Single Responsibility** — Command executes action, Handler routes/flow, Formatter displays result
-- **Core Agnostic** — Business rules stay in `Core` services; CLI only handles input, transport, and rendering
+- **Layer Isolation** — Business rules stay in `Logic` services; CLI only handles input, transport, and rendering
 ---
 
 ## 🚧 Status
 
-Version 3.0 is ready. Now time for the <a href="https://github.com/CrudFeed/CrudFeed-GUI">GUI</a> 1.0
+Active development.
 
 ---
 

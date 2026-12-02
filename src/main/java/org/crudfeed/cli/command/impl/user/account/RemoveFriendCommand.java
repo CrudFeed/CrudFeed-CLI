@@ -21,6 +21,6 @@ public class RemoveFriendCommand implements Command {
 
     @Override
     public void execute(String argument) {
-        accountHandler.addOrRemoveFriend(session.getCurrentUser().getId(), argument, "remove");
+        accountHandler.addOrRemoveFriend(session.getCurrentUser().id(), argument, "remove");
     }
 }

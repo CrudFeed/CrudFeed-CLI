@@ -1,7 +1,7 @@
 package org.crudfeed.cli.command.impl.mod.system;
 
 import org.crudfeed.cli.command.Command;
-import org.crudfeed.core.entity.Role;
+import org.crudfeed.protocol.model.Role;
 
 import static java.lang.IO.println;
 

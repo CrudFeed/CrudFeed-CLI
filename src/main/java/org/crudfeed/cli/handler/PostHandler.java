@@ -5,8 +5,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import org.crudfeed.cli.session.Session;
 import org.crudfeed.cli.network.ResponseClient;
-import org.crudfeed.core.dto.account.AccountIdRequestDto;
-import org.crudfeed.core.dto.post.*;
+import org.crudfeed.protocol.dto.account.AccountIdRequestDto;
+import org.crudfeed.protocol.dto.post.*;
 
 import static java.lang.IO.*;
 
@@ -49,7 +49,7 @@ public class PostHandler {
     }
 
     public String showUserPostsById() {
-        AccountIdRequestDto dto = new AccountIdRequestDto(session.getCurrentUser().getId());
+        AccountIdRequestDto dto = new AccountIdRequestDto(session.getCurrentUser().id());
 
         return api.sendPost("showUserPostsById", dto);
     }

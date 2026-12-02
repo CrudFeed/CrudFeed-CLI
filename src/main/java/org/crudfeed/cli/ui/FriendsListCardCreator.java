@@ -5,7 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import org.crudfeed.core.dto.account.ShowFriendsListDto;
+import org.crudfeed.protocol.dto.account.ShowFriendsListDto;
 
 import java.util.List;
 

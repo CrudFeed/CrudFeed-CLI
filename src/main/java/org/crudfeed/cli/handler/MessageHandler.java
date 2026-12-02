@@ -5,10 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import org.crudfeed.cli.session.Session;
 import org.crudfeed.cli.network.ResponseClient;
-import org.crudfeed.core.dto.message.ViewMessagesRequestDto;
-import org.crudfeed.core.dto.message.DeleteMessageRequestDto;
-import org.crudfeed.core.dto.message.EditMessageRequestDto;
-import org.crudfeed.core.dto.message.WriteMessageRequestDto;
+import org.crudfeed.protocol.dto.message.*;
 
 import static java.lang.IO.*;
 
@@ -29,7 +26,7 @@ public class MessageHandler {
     }
 
     public String viewMessages(String receiverNickname) {
-        ViewMessagesRequestDto dto = new ViewMessagesRequestDto(receiverNickname);
+        MessageReceiverNameRequestDto dto = new MessageReceiverNameRequestDto(receiverNickname);
 
         return  api.sendPost("viewMessages", dto);
     }

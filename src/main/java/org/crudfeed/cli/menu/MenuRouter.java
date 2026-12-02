@@ -9,9 +9,9 @@ import org.crudfeed.cli.command.impl.user.post.PostCommand;
 import org.crudfeed.cli.command.impl.user.message.MessageCommand;
 import org.crudfeed.cli.handler.AccountHandler;
 import org.crudfeed.cli.session.Session;
-import org.crudfeed.core.dto.account.GetBannedDto;
-import org.crudfeed.core.entity.Role;
-import org.crudfeed.core.entity.User;
+import org.crudfeed.protocol.dto.account.GetBannedDto;
+import org.crudfeed.protocol.dto.account.UserResponseDto;
+import org.crudfeed.protocol.model.Role;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -107,7 +107,7 @@ public class MenuRouter {
 
                 Command command = commands.get(commandName);
 
-                User currentUser = session.getCurrentUser();
+                UserResponseDto currentUser = session.getCurrentUser();
 
                 if (command == null) {
                     println("Invalid command: \"" + commandName + "\". Type help for list of commands.");
@@ -116,7 +116,7 @@ public class MenuRouter {
 
                 if (session.isLoggedIn()) {
                     try {
-                        String isBanned = accountHandler.getBanned(session.getCurrentUser().getId());
+                        String isBanned = accountHandler.getBanned(session.getCurrentUser().id());
                         GetBannedDto userInfo = objectMapper.readValue(isBanned, GetBannedDto.class);
 
                         if (userInfo.banned()) {
@@ -140,7 +140,7 @@ public class MenuRouter {
                         println("You are not logged in!");
                         continue;
                     }
-                    if (!session.getCurrentUser().getRole().hasAtLeast(required)) {
+                    if (!session.getCurrentUser().role().hasAtLeast(required)) {
                         println("You are not allowed to use this command!");
                         continue;
                     }

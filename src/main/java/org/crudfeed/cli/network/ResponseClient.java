@@ -7,9 +7,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.crudfeed.cli.session.Session;
-import org.crudfeed.core.dto.account.AuthResultResponseDto;
-import org.crudfeed.core.dto.account.UserResponseDto;
-import org.crudfeed.core.entity.User;
+import org.crudfeed.protocol.dto.account.AuthResultResponseDto;
 
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -127,7 +125,7 @@ public class ResponseClient {
             if (result != null && result.ok() && result.user() != null) {
                 String resolvedToken = (token != null && !token.isBlank()) ? token : this.lastToken;
                 if (resolvedToken != null && !resolvedToken.isBlank()) {
-                    Session.getINSTANCE().login(toUser(result.user()), resolvedToken);
+                    Session.getINSTANCE().login(result.user(), resolvedToken);
                 }
             }
             return result;
@@ -135,15 +133,5 @@ public class ResponseClient {
             System.err.println("JSON parse error: " + e.getMessage());
             return null;
         }
-    }
-
-    private User toUser(UserResponseDto dto) {
-        User user = new User();
-        user.setId(dto.id());
-        user.setEmail(dto.email());
-        user.setNickname(dto.nickname());
-        user.setDisplayName(dto.displayName());
-        user.setRole(dto.role());
-        return user;
     }
 }

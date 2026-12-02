@@ -5,12 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import org.crudfeed.cli.session.Session;
 import org.crudfeed.cli.network.ResponseClient;
-import org.crudfeed.core.dto.account.*;
-import org.crudfeed.core.dto.account.AuthResultResponseDto;
-import org.crudfeed.core.dto.account.SignInRequestDto;
-import org.crudfeed.core.dto.account.SignUpRequestDto;
-import org.crudfeed.core.entity.User;
-import org.crudfeed.core.dto.account.FriendRequestDto;
+import org.crudfeed.protocol.dto.account.*;
 
 import static java.lang.IO.*;
 
@@ -25,7 +20,7 @@ public class AccountHandler {
 
     public void signUp(String email, String nickname, String displayName, String password) {
         if (session.isLoggedIn()) {
-            println("You are already logged in as @" + session.getCurrentUser().getNickname() + "!");
+            println("You are already logged in as @" + session.getCurrentUser().nickname() + "!");
             return;
         }
 
@@ -42,7 +37,7 @@ public class AccountHandler {
 
     public void signIn(String email, String password) {
         if (session.isLoggedIn()) {
-            println("You are already logged in as @" + session.getCurrentUser().getNickname() + "!");
+            println("You are already logged in as @" + session.getCurrentUser().nickname() + "!");
             return;
         }
 
@@ -74,8 +69,8 @@ public class AccountHandler {
             return;
         }
 
-        UserResponseDto userDto = result.user();
-        if (userDto == null) {
+        UserResponseDto dto = result.user();
+        if (dto == null) {
             println("Error: Missing user data in response.");
             return;
         }
@@ -86,15 +81,8 @@ public class AccountHandler {
             return;
         }
 
-        User user = new User();
-        user.setId(userDto.id());
-        user.setEmail(userDto.email());
-        user.setNickname(userDto.nickname());
-        user.setDisplayName(userDto.displayName());
-        user.setRole(userDto.role());
-
-        session.login(user, token);
-        println("Successfully logged in as @" + session.getCurrentUser().getNickname() + "!");
+        session.login(dto, token);
+        println("Successfully logged in as @" + session.getCurrentUser().nickname() + "!");
     }
 
     public String getBanned(long userId) {
@@ -113,9 +101,9 @@ public class AccountHandler {
 
     public void whoami() {
         if (session.isLoggedIn()) {
-            println("You are logged in as @" + session.getCurrentUser().getNickname());
-            println("Your display name is: " + session.getCurrentUser().getDisplayName());
-            println("Your role is: " + session.getCurrentUser().getRole());
+            println("You are logged in as @" + session.getCurrentUser().nickname());
+            println("Your display name is: " + session.getCurrentUser().displayName());
+            println("Your role is: " + session.getCurrentUser().role());
             println("Welcome back!");
         } else {
             println("Current user status: @guest" + session.getGuestId());
@@ -197,14 +185,25 @@ public class AccountHandler {
 
         println(response);
     }
-
     public void changeEmail(String email) {
         ChangeEmailRequestDto dto = new ChangeEmailRequestDto(email);
 
         String response = api.sendPost("changeEmail", dto);
 
         if (response.contains("successfully")) {
-            session.getCurrentUser().setEmail(email);
+            UserResponseDto user = session.getCurrentUser();
+
+            if (user != null) {
+                UserResponseDto updated = new UserResponseDto(
+                        user.id(),
+                        email,
+                        user.nickname(),
+                        user.displayName(),
+                        user.role()
+                );
+
+                session.login(updated, session.getToken());
+            }
         }
 
         println(response);
@@ -216,19 +215,43 @@ public class AccountHandler {
         String response = api.sendPost("changeNickname", dto);
 
         if (response.contains("successfully")) {
-            session.getCurrentUser().setNickname(nickname);
+            UserResponseDto user = session.getCurrentUser();
+
+            if (user != null) {
+                UserResponseDto updated = new UserResponseDto(
+                        user.id(),
+                        user.email(),
+                        nickname,
+                        user.displayName(),
+                        user.role()
+                );
+
+                session.login(updated, session.getToken());
+            }
         }
 
         println(response);
     }
 
-    public void changeDisplayName(String nickname) {
-        ChangeNameRequestDto dto = new ChangeNameRequestDto(nickname);
+    public void changeDisplayName(String displayName) {
+        ChangeNameRequestDto dto = new ChangeNameRequestDto(displayName);
 
         String response = api.sendPost("changeDisplayName", dto);
 
         if (response.contains("successfully")) {
-            session.getCurrentUser().setDisplayName(nickname);
+            UserResponseDto user = session.getCurrentUser();
+
+            if (user != null) {
+                UserResponseDto updated = new UserResponseDto(
+                        user.id(),
+                        user.email(),
+                        user.nickname(),
+                        displayName,
+                        user.role()
+                );
+
+                session.login(updated, session.getToken());
+            }
         }
 
         println(response);
@@ -238,10 +261,6 @@ public class AccountHandler {
         ChangePasswordRequestDto dto = new ChangePasswordRequestDto(password);
 
         String response = api.sendPost("changePassword", dto);
-
-        if (response.contains("successfully")) {
-            session.getCurrentUser().setPassword(password);
-        }
 
         println(response);
     }
@@ -254,8 +273,8 @@ public class AccountHandler {
         }
 
         DeleteAccountRequestDto dto = new DeleteAccountRequestDto(
-                session.getCurrentUser().getEmail(),
-                session.getCurrentUser().getNickname()
+                session.getCurrentUser().email(),
+                session.getCurrentUser().nickname()
         );
 
         String response = api.sendPost("deleteAccount", dto);

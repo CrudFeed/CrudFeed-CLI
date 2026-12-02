@@ -21,6 +21,6 @@ public class AddFriendCommand implements Command {
 
     @Override
     public void execute(String argument) {
-        accountHandler.addOrRemoveFriend(session.getCurrentUser().getId(), argument, "add");
+        accountHandler.addOrRemoveFriend(session.getCurrentUser().id(), argument, "add");
     }
 }

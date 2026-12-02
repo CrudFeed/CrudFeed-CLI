@@ -4,7 +4,7 @@ import org.crudfeed.cli.command.Command;
 import org.crudfeed.cli.handler.ModHandler;
 import org.crudfeed.cli.session.Session;
 import org.crudfeed.cli.ui.ShowInfoCardCreator;
-import org.crudfeed.core.entity.Role;
+import org.crudfeed.protocol.model.Role;
 
 import static java.lang.IO.println;
 
@@ -36,7 +36,7 @@ public class ModShowCommand implements Command {
         }
 
         println(showInfoCardCreator.createInfoCard(modHandler.modShow(
-                Session.getINSTANCE().getCurrentUser().getId(),
+                Session.getINSTANCE().getCurrentUser().id(),
                 Long.parseLong(argument)
         )));
     }

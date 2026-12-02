@@ -7,7 +7,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import org.crudfeed.cli.handler.AccountHandler;
-import org.crudfeed.core.entity.Message;
+import org.crudfeed.protocol.dto.message.ViewMessagesResponseDto;
 
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
@@ -29,7 +29,7 @@ public class MessageCardCreator {
         }
 
         try {
-            List<Message> messages = objectMapper.readValue(jsonResponse, new TypeReference<>() {});
+            List<ViewMessagesResponseDto> messages = objectMapper.readValue(jsonResponse, new TypeReference<>() {});
 
             DateTimeFormatter formatter = dateFormatter.withZone(ZoneId.systemDefault());
 
@@ -39,9 +39,9 @@ public class MessageCardCreator {
 
             StringBuilder result = new StringBuilder();
 
-            for (Message message : messages) {
-                long senderId = message.getSenderId();
-                long receiverId = message.getReceiverId();
+            for (ViewMessagesResponseDto message : messages) {
+                long senderId = message.senderId();
+                long receiverId = message.receiverId();
 
                 String sender = senderId == currentUserId
                         ? "YOU"
@@ -51,17 +51,17 @@ public class MessageCardCreator {
                         ? "YOU"
                         : "@" + accountHandler.getNicknameById(receiverId);
 
-                String sentAt = message.getCreatedAt() != null
-                        ? formatter.format(message.getCreatedAt())
+                String sentAt = message.createdAt() != null
+                        ? formatter.format(message.createdAt())
                         : "N/A";
 
-                String updatedAt = message.getUpdatedAt() != null
-                        ? formatter.format(message.getUpdatedAt())
+                String updatedAt = message.updatedAt() != null
+                        ? formatter.format(message.updatedAt())
                         : "N/A";
 
                 result.append("\nFROM: ").append(sender)
                         .append("\nTO: ").append(receiver)
-                        .append("\nText: ").append(message.getContent())
+                        .append("\nText: ").append(message.content())
                         .append("\nSent: ").append(sentAt)
                         .append("\nUpdated: ").append(updatedAt)
                         .append("\n");

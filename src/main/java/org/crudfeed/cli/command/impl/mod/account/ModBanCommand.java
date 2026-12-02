@@ -3,7 +3,7 @@ package org.crudfeed.cli.command.impl.mod.account;
 import org.crudfeed.cli.command.Command;
 import org.crudfeed.cli.handler.ModHandler;
 import org.crudfeed.cli.session.Session;
-import org.crudfeed.core.entity.Role;
+import org.crudfeed.protocol.model.Role;
 
 import static java.lang.IO.println;
 
@@ -34,7 +34,7 @@ public class ModBanCommand implements Command {
         }
 
         modHandler.modAction(
-                Session.getINSTANCE().getCurrentUser().getId(),
+                Session.getINSTANCE().getCurrentUser().id(),
                 Long.parseLong(argument),
                 "modBanAccount",
                 "user",

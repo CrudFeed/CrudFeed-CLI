@@ -1,6 +1,6 @@
 package org.crudfeed.cli.command;
 
-import org.crudfeed.core.entity.Role;
+import org.crudfeed.protocol.model.Role;
 
 public interface Command {
     String getName();
