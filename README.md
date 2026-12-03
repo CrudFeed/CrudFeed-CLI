@@ -1,5 +1,5 @@
 <p align="center">
-  <img width="120" height="120" alt="CrudFeed" src="https://github.com/user-attachments/assets/bfd3482e-64d4-4a1c-98b4-cdfa91d20fcb">
+    <img width="120" height="120" alt="CLI" src="https://github.com/user-attachments/assets/368c6d9c-8b19-47a9-b703-46f04a738892" />
 </p>
 
 <h1 align="center">CrudFeed CLI</h1>
