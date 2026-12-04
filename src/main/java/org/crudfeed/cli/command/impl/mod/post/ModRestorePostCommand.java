@@ -18,7 +18,7 @@ public class ModRestorePostCommand implements Command {
 
     @Override
     public Role getRequiredRole() {
-        return Role.ADMIN;
+        return Role.MODERATOR;
     }
 
     @Override

@@ -18,7 +18,7 @@ public class ModDeletePostCommand implements Command {
 
     @Override
     public Role getRequiredRole() {
-        return Role.ADMIN;
+        return Role.MODERATOR;
     }
 
     @Override
